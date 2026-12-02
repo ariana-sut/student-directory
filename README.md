@@ -1,8 +1,8 @@
-| 'config/settings.py' | Configuratia proiectului: aplicatii instalate, middleware, baza de date, etc. |
-| 'config/urls.py' | Tabelul principal de rute: 'admin/' merge la panoul de administrare, iar 'api/' este trimis de catre rutele aplicatiei 'students' |
-| 'students/urls.py' | Rutele aplicatiei: leaga fiecare cale ('students/', 'students/<id>/', 'health/') de functia corespunzatoare din 'views.py' |
-| 'students/views.py' | Logica aplicatiei: functiile care primesc cerere si returneaza raspunsul JSON, plus lista 'STUDENTS' |
-| 'students/tests.py' | Teste automate care trimit cereri simulate si verifica codul HTTP si continutul raspunsului |
+- 'config/settings.py': configuratia proiectului: aplicatii instalate, middleware, baza de date, etc. 
+- 'config/urls.py': tabelul principal de rute: 'admin/' merge la panoul de administrare, iar 'api/' este trimis de catre rutele aplicatiei 'students' 
+- 'students/urls.py': rutele aplicatiei: leaga fiecare cale ('students/', 'students/<id>/', 'health/') de functia corespunzatoare din 'views.py' 
+- 'students/views.py': logica aplicatiei: functiile care primesc cerere si returneaza raspunsul JSON, plus lista 'STUDENTS'
+- 'students/tests.py': teste automate care trimit cereri simulate si verifica codul HTTP si continutul raspunsului
 
 Traseul unei cereri HTTP: clientul trimite cererea, iar Django o primeste si o transforma intr-un obiect 'HttpRequest'. Cererea trece prin middleware, apoi Django foloseste fisierele de rute ('config/urls.py' si 'students/urls.py') ca sa gaseasca functia potrivita pentru URL. Functia din 'views.py' este executata si returneaza un raspuns ('JsonResponse'), care trece inapoi prin middleware si ajunge la client.
 
@@ -60,3 +60,8 @@ Content-Type: application/json
 
 {"status": "ok"}
 ```
+## E4
+1. GET este metoda standard pentru citirea datelor, nu modifica nimic pe server.
+2. 'HttpResponse' returneaza continut generic (text sau HTML), iar 'JsonResponse' transforma automat un dictionar Python in JSON.
+3. Django ia adresa ceruta si o compara, pe rand, cu rutele definite in 'config/urls.py'.
+4. Codul 404 arata ca resursa ceruta nu exista pe server. Cererea este corecta, dar studentul cu acel identificator nu a fost gasit, iar clientul poate trata cazul separat
