@@ -20,3 +20,43 @@ Ran 3 tests in 0.006s
 OK
 Destroying test database for alias 'default'...
 ```
+
+GET `/api/students/`:
+
+```text
+> curl.exe -i http://127.0.0.1:8000/api/students/
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"items": [{"id": 1, "name": "Ana Popescu", "year": 3}, {"id": 2, "name": "Radu Ionescu", "year": 3}]}
+```
+
+GET `/api/students/2/`:
+
+```text
+> curl.exe -i http://127.0.0.1:8000/api/students/2/
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id": 2, "name": "Radu Ionescu", "year": 3}
+```
+
+GET `/api/students/999/`:
+
+```text
+> curl.exe -i http://127.0.0.1:8000/api/students/999/
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"detail": "Student inexistent"}
+```
+
+GET `/api/health/`:
+
+```text
+> curl.exe -i http://127.0.0.1:8000/api/health/
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"status": "ok"}
+```
